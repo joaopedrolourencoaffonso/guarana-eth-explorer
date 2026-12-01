@@ -90,11 +90,12 @@ Abaixo, um exemplo de execução:
 
 ```bash
 $ npm run eth_blockNumber
-> simple-block-explorer@1.0.0-rc.5 eth_blockNumber
-> node src/CLI/metodos_simples.js eth_blockNumber
-◇ injected env (3) from .env // tip: ⌘ suppress logs { quiet: true }
-{ jsonrpc: '2.0', id: 1, result: '0x262' }
-$
+
+> guarana-eth-explorer@1.0.0 eth_blockNumber
+> node src/CLI/metodos.js eth_blockNumber '[]'
+
+◇ injected env (3) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+{ jsonrpc: '2.0', id: 1, result: '0x1233' }
 ```
 
 ## Com input
@@ -122,13 +123,15 @@ Esses métodos podem ser executados usando: `npm run <MÉTODO> '<LISTA DE ENTRAD
 
 ```bash
 $ npm run eth_getBalance '["0x71562b71999873DB5b286dF957af199Ec94617F7","latest"]'
-> simple-block-explorer@1.0.0-rc.5 eth_getBalance
-> node src/CLI/metodos_um_input.js eth_getBalance ["0x71562b71999873DB5b286dF957af199Ec94617F7","latest"]
-◇ injected env (3) from .env // tip: ⌘ suppress logs { quiet: true }
+
+> guarana-eth-explorer@1.0.0 eth_getBalance
+> node src/CLI/metodos.js eth_getBalance ["0x71562b71999873DB5b286dF957af199Ec94617F7","latest"]
+
+◇ injected env (3) from .env // tip: ⌁ auth for agents [www.vestauth.com]
 {
   jsonrpc: '2.0',
   id: 1,
-  result: '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7'
+  result: '0xffffffffffffffffffffffffffffffffffffffffffffffbe67e072dad04d1dea'
 }
 ```
 
