@@ -146,7 +146,7 @@
             console.log("miner: ", bloco.miner);
 
             numeroElement = document.getElementById(`${blocoParaPopular}-numero`);
-            numeroElement.innerHTML = `${numeroDoBloco}`;
+            numeroElement.innerHTML = `<a href='/block/${numeroDoBloco}'>${numeroDoBloco}</a>`;
 
             txElement = document.getElementById(`${blocoParaPopular}-tx`);
             txElement.innerHTML = `   tx: ${bloco.transactions.length}`;
