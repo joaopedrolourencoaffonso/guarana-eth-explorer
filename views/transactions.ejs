@@ -19,12 +19,14 @@
 
     <script src="/js/basic_functions.js"></script>
     <script>
+        const update_time = <%= tx_update_time %>;
+
         async function iniciaPagina() {
             response = await enviar("eth_blockNumber", '[]');
             let blockNumber = response.result;
             blockNumber = blockNumber - 0;
             let novoNumeroDeBlocos;
-            
+
             pegaTxs(blockNumber);
 
             setInterval(async () => {
@@ -46,7 +48,7 @@
                 } catch (erro) {
                     console.error("Erro:", erro);
                 }
-            }, 1000);
+            }, update_time);
         }
         
         async function pegaTxs(blockNumber) {

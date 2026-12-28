@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 require("dotenv").config({ path: ".env" });
 const url = process.env.RPC_NODE;
+const tx_update_time = process.env.TX_UPDATE_TIME | 1000;
 const { chamada } = require("./CLI/chamada");
 
 //const apiRouter = require('./api');
@@ -41,7 +42,7 @@ app.get('/blocks', (req, res) => {
 })
 
 app.get('/txs', (req, res) => {
-  res.render('transactions');
+  res.render('transactions', { tx_update_time });
 })
 
 app.get('/LICENSE', (req, res) => {
