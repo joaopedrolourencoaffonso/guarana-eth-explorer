@@ -41,6 +41,10 @@ app.get('/blocks', (req, res) => {
   res.render('blocks');
 })
 
+app.get('/logs', (req, res) => {
+  res.render('logs');
+})
+
 app.get('/txs', (req, res) => {
   res.render('transactions', { tx_update_time });
 })

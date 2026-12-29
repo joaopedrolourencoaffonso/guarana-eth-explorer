@@ -24,3 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Adiciona variável de ambiente que controla o ritmo de atualização da página txs.
+
+## 1.0.3 - 29-12-2026
+
+### Added
+
+- Adiciona página para verificar logs de um contrato inteligente.
