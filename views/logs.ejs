@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste de chamadas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="calls-page">
+    <%- include("partials/header") %>
+    <%- include("partials/searchBars") %>
+
+    <main>
+    <h1>Logs de Contrato</h1>
+    <p class="calls-intro">Digite o nome do endereço e o range de blocos que deseja verificar.</p>
+
+        <form>
+        <label for="endereco">Endereço do Contrato:</label>
+        <input type="text" id="endereco" name="endereco"><br><br>
+        <label for="inicial">Bloco Inicial:</label>
+        <input type="text" id="inicial" name="inicial"><br><br>
+        <label for="final">Bloco Final:</label>
+        <input type="text" id="final" name="final"><br><br>
+    </form>
+
+    <button onclick="filtrar()">Filtrar</button>
+
+    <div id="logs-do-contrato">
+
+    </div>
+    
+    <script src="/js/basic_functions.js"></script>
+    <script>
+        async function filtrar() {
+            const endereco = document.getElementById('endereco').value;
+            let inicial = document.getElementById('inicial').value;
+            let final = document.getElementById('final').value;
+
+            if (inicial[1] != 'x') {
+                inicial = '0x' + parseInt(inicial).toString(16); // Valor padrão para o bloco inicial
+            }
+            if (final[1] != 'x') {
+                final = '0x' + parseInt(final).toString(16); // Valor padrão para o bloco final
+            }
+
+            try {
+                const response = await enviar("eth_getLogs",`[{"address": "${endereco}", "fromBlock": "${inicial}", "toBlock": "${final}"}]`);
+                console.log(response.result);
+
+                const logsContainer = document.getElementById('logs-do-contrato');
+                logsContainer.innerHTML = '';
+
+                for (let i = 0; i < response.result.length; i++) {
+                const log = response.result[i];
+                console.log(log);
+
+                const logElement = document.createElement('div');
+
+                const title = document.createElement('h3');
+                title.innerHTML = `hash: <a href="/tx/${log.transactionHash}">${log.transactionHash}</a>`;
+                logElement.appendChild(title);
+
+                const tableDiv = document.createElement('div');
+                tableDiv.className = 'tableDiv';
+
+                const table = document.createElement('table');
+                const tbody = document.createElement('tbody');
+
+                for (const [key, value] of Object.entries(log)) {
+                    console.log("->", key, value);
+                    const row = document.createElement('tr');
+
+                    const keyCell = document.createElement('td');
+                    keyCell.textContent = key;
+
+                    const valueCell = document.createElement('td');
+                    if (Array.isArray(value)) {
+                    valueCell.textContent = value.join(', ');
+                    } else if (key == 'data') {
+                    valueCell.textContent = hex2a(JSON.stringify(value).replace("0x"));
+                    } else if (value !== null && typeof value === 'object') {
+                    valueCell.textContent = JSON.stringify(value);
+                    } else {
+                    valueCell.textContent = String(value);
+                    }
+
+                    row.appendChild(keyCell);
+                    row.appendChild(valueCell);
+                    tbody.appendChild(row);
+                }
+
+                table.appendChild(tbody);
+                tableDiv.appendChild(table);
+                logElement.appendChild(tableDiv);
+                logsContainer.appendChild(logElement);
+                }
+            } catch (error) {
+                console.error('Erro ao buscar logs:', error);
+            }
+        }
+
+        function hex2a(hexx) {
+            var hex = hexx.toString();//force conversion
+            var str = '';
+            for (var i = 0; i < hex.length; i += 2)
+                str += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+            return str;
+        }
+
+    </script>
+</body>
+</html>
