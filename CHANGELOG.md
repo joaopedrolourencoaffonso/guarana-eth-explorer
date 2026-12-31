@@ -30,3 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Adiciona página para verificar logs de um contrato inteligente.
+
+## 2.0.0 - 31-12-2026
+
+### Added
+
+- Adiciona mensagem de "carregando" na página principal para evitar campos vazios que podem confundir o usuário.
+- Começando a trabalhar em testes

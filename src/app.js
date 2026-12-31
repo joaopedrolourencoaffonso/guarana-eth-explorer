@@ -2,7 +2,7 @@ const path = require('path');
 const express = require('express');
 require("dotenv").config({ path: ".env" });
 const url = process.env.RPC_NODE;
-const tx_update_time = process.env.TX_UPDATE_TIME | 1000;
+const tx_update_time = Number(process.env.TX_UPDATE_TIME) || 1000;
 const { chamada } = require("./CLI/chamada");
 
 //const apiRouter = require('./api');

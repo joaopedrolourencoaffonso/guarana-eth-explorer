@@ -1,6 +1,6 @@
 {
   "name": "guarana-eth-explorer",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -32,7 +32,8 @@
     "eth_getTransactionByHash": "node src/CLI/eth_getTransactionByHash.js",
     "eth_getTransactionCount": "node src/CLI/eth_getTransactionCount.js",
     "eth_getTransactionReceipt": "node src/CLI/eth_getTransactionReceipt.js",
-    "eth_getLogs": "node src/CLI/eth_getLogs.js"
+    "eth_getLogs": "node src/CLI/eth_getLogs.js",
+    "test": "jest --coverage"
   },
   "author": "João Pedro Lourenço Affonso",
   "license": "MIT",
@@ -41,5 +42,8 @@
     "dotenv": "^17.4.2",
     "ejs": "^7.0.1",
     "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
